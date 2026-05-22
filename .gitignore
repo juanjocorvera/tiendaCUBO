@@ -1,0 +1,23 @@
+# Ignore common system files
+.DS_Store
+Thumbs.db
+
+# Ignore node modules if used in the future
+node_modules/
+
+# Logs
+*.log
+
+# Editor folders
+.vscode/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS files
+ehthumbs.db
+Icon\r
+
+# GitHub Pages CNAME if added
+CNAME

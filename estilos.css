@@ -1,0 +1,1104 @@
+/* ==========================================================================
+   VARIABLES GLOBALES: Paleta de Colores Vanguardista y Ergonomía Visual
+   ========================================================================== */
+:root {
+    --primary: #2A9D8F;         /* Teal / Verde azulado moderno */
+    --secondary: #264653;       /* Azul oscuro profundo para elementos estructurales */
+    --accent: #E76F51;          /* Coral para alertas, totales y acciones críticas */
+    --bg-app: #F8F9FA;          /* Gris ultra claro de fondo para descanso visual */
+    --white: #FFFFFF;           /* Blanco puro para las superficies de tarjetas */
+    --text-dark: #2B2D42;       /* Tipografía principal de alta legibilidad */
+    --text-muted: #8D99AE;      /* Subtextos o etiquetas secundarias */
+    --border-color: #E2E8F0;    /* Líneas de separación sutiles */
+}
+
+/* ==========================================================================
+   ESTILOS DE REINICIO Y TIPOGRAFÍA BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+/* ==========================================================================
+   LÓGICA DE CONTROL DE ACCESOS Y ENTORNO (ADMIN VS VENDEDOR)
+   ========================================================================== */
+/* Por defecto la aplicación y las pantallas de trabajo están ocultas, solo se ve el login */
+.app-container { display: none; }
+.login-wrapper { display: flex; }
+
+/* Cuando el usuario se loguea con éxito */
+body.logged-in .login-wrapper { display: none; }
+body.logged-in .app-container { display: flex; }
+
+/* Control de permisos: Si el perfil seleccionado es Vendedor */
+body[data-profile="vendedor"] .admin-only {
+    display: none !important; /* Oculta menús, reportes, inventario y métricas al vendedor */
+}
+
+/* Control visual de avatares según el rol */
+body[data-profile="admin"] .profile-vendedor-view { display: none; }
+body[data-profile="vendedor"] .profile-admin-view { display: none; }
+
+/* ==========================================================================
+   ESTILOS DE LA INTERFAZ DE LOGIN
+   ========================================================================== */
+.login-wrapper {
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, var(--secondary) 0%, #111E24 100%);
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+}
+
+.login-box {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.brand-icon {
+    font-size: 3.5rem;
+    color: var(--primary);
+}
+
+.login-header h2 {
+    color: var(--secondary);
+    margin-top: 0.5rem;
+}
+
+.login-header h2 span { color: var(--primary); }
+.login-header p { font-size: 0.85rem; color: var(--text-muted); }
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--secondary);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--bg-app);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--primary);
+    background-color: var(--white);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-submit:hover { background-color: #218276; }
+
+/* ==========================================================================
+   ESTILOS DEL DASHBOARD PRINCIPAL (MAQUETACIÓN Y MENÚS)
+   ========================================================================== */
+.app-container {
+    width: 100vw;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--secondary);
+    color: var(--white);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.user-avatar.variant { background-color: var(--accent); }
+
+.user-badge {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-top: 2px;
+}
+
+.bg-primary { background-color: var(--primary); }
+.bg-orange { background-color: var(--accent); }
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #C1C8CF;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover, .menu-item.active {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.sidebar-divider {
+    height: 1px;
+    background-color: rgba(255,255,255,0.1);
+    margin: 1rem 0;
+}
+
+.btn-logout:hover { background-color: var(--accent); }
+
+/* ==========================================================================
+   ESTILOS DE CONTENEDORES DE CONTENIDO (WORKSPACE)
+   ========================================================================== */
+.main-workspace {
+    flex-grow: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.status-indicator {
+    background-color: rgba(42, 157, 143, 0.15);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Tarjetas y Contenedores Blancos Estilo Vanguardista */
+.card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    border: 1px solid rgba(0,0,0,0.01);
+}
+
+/* Fila de Métricas Financieras (KPIs) */
+.metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.metric-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.m-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.icon-green { background-color: rgba(42, 157, 143, 0.1); color: var(--primary); }
+.icon-blue { background-color: rgba(52, 152, 219, 0.1); color: #3498DB; }
+.icon-orange { background-color: rgba(231, 111, 81, 0.1); color: var(--accent); }
+
+/* Tablas del Sistema de Gestión */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.system-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+.system-table th, .system-table td {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.system-table th {
+    background-color: #F8F9FA;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.text-highlight { font-weight: bold; color: var(--secondary); }
+.text-danger { color: var(--accent); font-weight: 600; }
+
+.table-badge {
+    background-color: #E2E8F0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.table-badge.platform { background-color: rgba(52, 152, 219, 0.15); color: #3498DB; }
+
+.table-action {
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    color: var(--primary);
+}
+
+.table-action.delete { color: var(--accent); }
+
+.status-dot.active {
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.status-dot.active::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Componentes de botones */
+.btn-action {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-flat {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--secondary);
+}
+
+/* ==========================================================================
+   MÓDULO DE PUNTO DE VENTA (POS)
+   ========================================================================== */
+.search-box-container {
+    margin-bottom: 1.5rem;
+}
+
+.pos-search-input {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+}
+
+.pos-search-input:focus { border-color: var(--primary); }
+
+.pos-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+.checkout-summary {
+    background-color: var(--secondary);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.total-section {
+    margin: 1.5rem 0;
+}
+
+.total-amount {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.payment-fields label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.pos-input-pay {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1.2rem;
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 1.5rem;
+}
+
+.btn-checkout {
+    background-color: var(--primary);
+    border: none;
+    color: var(--white);
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Interacción de cambio de secciones vía CSS utilizando selectores hash (:target) */
+.view-panel { display: none; } /* Oculta todas por defecto */
+.view-panel:target { display: block !important; } /* Muestra la activa */
+
+/* Caso base: si no hay un hash en la URL, muestra por defecto el primer panel */
+#dashboard { display: block; }
+body:has(#inventario:target) #dashboard { display: none; }
+body:has(#usuarios:target) #dashboard { display: none; }
+body:has(#pos-ventas:target) #dashboard { display: none; }
+
+/* ==========================================================================
+   ESTILOS PARA GESTIÓN DE PERSONAL
+   ========================================================================== */
+
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    overflow-y: auto;
+    z-index: 10000;
+}
+
+/* Modal Content */
+.modal-content {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    width: min(520px, 100%);
+    box-sizing: border-box;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.modal-header h3 {
+    color: var(--secondary);
+    font-size: 1.3rem;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.btn-close:hover {
+    color: var(--text-dark);
+}
+
+/* Grupos de Checkbox */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem;
+    background-color: #F8F9FA;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.checkbox-item:hover {
+    color: var(--primary);
+}
+
+/* Acciones del Formulario */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.form-actions .btn-action,
+.form-actions .btn-flat {
+    min-width: 140px;
+}
+
+/* Badges para Roles */
+.badge-rol {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-rol.vendedor {
+    background-color: rgba(231, 111, 81, 0.15);
+    color: var(--accent);
+}
+
+.badge-rol.supervisor {
+    background-color: rgba(52, 152, 219, 0.15);
+    color: #3498DB;
+}
+
+.badge-rol.administrador {
+    background-color: rgba(42, 157, 143, 0.15);
+    color: var(--primary);
+}
+
+/* Botones de Icono para Acciones */
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 0.4rem 0.6rem;
+    color: var(--primary);
+    transition: all 0.2s ease;
+    border-radius: 6px;
+}
+
+.btn-icon:hover {
+    background-color: rgba(42, 157, 143, 0.1);
+    transform: scale(1.1);
+}
+
+.btn-icon.delete {
+    color: var(--accent);
+}
+
+.btn-icon.delete:hover {
+    background-color: rgba(231, 111, 81, 0.1);
+}
+
+/* Mejoras a Inputs en Modal */
+.modal-content .form-group input,
+.modal-content .form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.modal-content .form-group input:focus,
+.modal-content .form-group select:focus {
+    border-color: var(--primary);
+    background-color: rgba(42, 157, 143, 0.05);
+    box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.1);
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+        max-width: 480px;
+        max-height: calc(100vh - 1.5rem);
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn-action,
+    .form-actions .btn-flat {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVO COMPLETO
+   ========================================================================== */
+
+/* ========== MOBILE FIRST: DISPOSITIVOS PEQUEÑOS (< 480px) ========== */
+@media (max-width: 479px) {
+    body {
+        font-size: 14px;
+    }
+
+    /* Login */
+    .login-box {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .brand-icon {
+        font-size: 2.5rem;
+    }
+
+    .login-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .login-header p {
+        font-size: 0.75rem;
+    }
+
+    /* Dashboard */
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 1rem;
+        flex-direction: row;
+        overflow-x: auto;
+        height: auto;
+    }
+
+    .sidebar-logo {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        margin-right: 1rem;
+    }
+
+    .sidebar-user {
+        padding-right: 1rem;
+        border-right: 1px solid rgba(255,255,255,0.1);
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        gap: 0.2rem;
+        flex-wrap: wrap;
+    }
+
+    .menu-item {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+        flex: 0 0 auto;
+    }
+
+    .menu-item i {
+        font-size: 1rem;
+    }
+
+    /* Main workspace */
+    .main-workspace {
+        padding: 1rem;
+        flex-grow: 1;
+        overflow-y: auto;
+    }
+
+    .workspace-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .workspace-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .workspace-header button {
+        width: 100%;
+    }
+
+    /* Métricas */
+    .metrics-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .metric-card {
+        gap: 0.8rem;
+    }
+
+    .m-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    /* Tarjetas */
+    .card {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    /* Tablas */
+    .system-table {
+        font-size: 0.85rem;
+    }
+
+    .system-table th, .system-table td {
+        padding: 0.6rem 0.4rem;
+    }
+
+    /* POS Layout */
+    .pos-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .checkout-summary {
+        padding: 1rem;
+    }
+
+    .total-amount {
+        font-size: 1.8rem;
+    }
+
+    /* Modal */
+    .modal-content {
+        width: 95%;
+        padding: 1.2rem;
+        max-width: none;
+    }
+
+    .modal-header h3 {
+        font-size: 1.1rem;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+    }
+
+    .form-group input, 
+    .form-group select {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ========== TABLETS (480px - 768px) ========== */
+@media (min-width: 480px) and (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+
+    .login-box {
+        padding: 2rem;
+        max-width: 380px;
+    }
+
+    .brand-icon {
+        font-size: 3rem;
+    }
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 1.2rem;
+        flex-direction: row;
+        height: auto;
+        margin-bottom: 0.5rem;
+    }
+
+    .sidebar-logo {
+        font-size: 1.3rem;
+        margin-right: 1.5rem;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .menu-item {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    .main-workspace {
+        padding: 1.5rem;
+    }
+
+    .workspace-header {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .workspace-header button {
+        width: 100%;
+    }
+
+    .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+    }
+
+    .system-table {
+        font-size: 0.9rem;
+    }
+
+    .system-table th, .system-table td {
+        padding: 0.7rem;
+    }
+
+    .pos-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        padding: 1rem;
+    }
+
+    .total-amount {
+        font-size: 1.8rem;
+    }
+
+    .form-actions {
+        flex-direction: row;
+    }
+
+    .form-actions .btn-action,
+    .form-actions .btn-flat {
+        flex: 1;
+    }
+}
+
+/* ========== TABLETS GRANDES (768px - 1024px) ========== */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+        padding: 1.3rem;
+    }
+
+    .sidebar-logo {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .menu-item {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.95rem;
+    }
+
+    .main-workspace {
+        padding: 1.8rem;
+    }
+
+    .workspace-header {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.3rem;
+    }
+
+    .pos-layout {
+        grid-template-columns: 1.5fr 1fr;
+    }
+
+    .system-table {
+        font-size: 0.95rem;
+    }
+
+    .modal-content {
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .form-actions {
+        flex-direction: row;
+        gap: 0.8rem;
+    }
+
+    .form-actions .btn-action,
+    .form-actions .btn-flat {
+        flex: 1;
+    }
+}
+
+/* ========== DESKTOPS PEQUEÑOS (1024px - 1366px) ========== */
+@media (min-width: 1024px) and (max-width: 1366px) {
+    .sidebar {
+        width: 240px;
+    }
+
+    .main-workspace {
+        padding: 1.8rem;
+    }
+
+    .metrics-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pos-layout {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* ========== DESKTOPS GRANDES (> 1366px) ========== */
+@media (min-width: 1366px) {
+    .main-workspace {
+        padding: 2.5rem;
+    }
+
+    .metrics-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ==========================================================================
+   AJUSTES RESPONSIVOS ADICIONALES
+   ========================================================================== */
+
+/* Hacer tablas scrollables en pantallas pequeñas */
+@media (max-width: 768px) {
+    .system-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .system-table thead,
+    .system-table tbody,
+    .system-table tr,
+    .system-table th,
+    .system-table td {
+        display: block;
+    }
+
+    .system-table tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+    }
+
+    .system-table th {
+        display: none;
+    }
+
+    .system-table td {
+        padding: 0.8rem;
+        padding-left: 50%;
+        position: relative;
+        text-align: right;
+    }
+
+    .system-table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0.8rem;
+        font-weight: bold;
+        text-align: left;
+        color: var(--secondary);
+    }
+}
+
+/* Botones en móviles */
+@media (max-width: 768px) {
+    .btn-action,
+    .btn-flat,
+    .btn-submit,
+    .btn-checkout {
+        padding: 0.7rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .btn-icon {
+        font-size: 1.1rem;
+        padding: 0.3rem 0.5rem;
+    }
+
+    .btn-icon:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* Inputs en móviles */
+@media (max-width: 768px) {
+    .form-group input,
+    .form-group select {
+        padding: 0.7rem 0.9rem;
+        font-size: 1rem;
+    }
+
+    .login-box {
+        width: 95%;
+    }
+}
+
+/* Panel de login responsivo */
+@media (max-width: 480px) {
+    .login-wrapper {
+        padding: 1rem;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* Prevenir overflow en desktop también */
+.app-container {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-workspace {
+    max-width: 100%;
+}
+
+/* Asegurar que no haya overflow-x en ningún caso */
+@media (max-width: 1024px) {
+    body,
+    html {
+        overflow-x: hidden;
+    }
+
+    .sidebar-menu {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
